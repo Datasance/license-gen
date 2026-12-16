@@ -48,6 +48,9 @@ func DetectLicense(text string) string {
 	if has("ISC License") || has("Permission to use, copy, modify, and/or distribute this software") {
 		ids = append(ids, "ISC")
 	}
+	if has("This is free and unencumbered software released into the public domain") {
+		ids = append(ids, "Unlicense")
+	}
 	if has("Redistribution and use in source and binary forms") {
 		if has("Neither the name") {
 			ids = append(ids, "BSD-3-Clause")
