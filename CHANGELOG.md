@@ -6,7 +6,7 @@ All notable changes to this project are documented in this file. The format foll
 
 ### Changed
 
-- **Build:** Go 1.27.5, the minimum Go version for callers that import the library. golangci-lint v2.16.0 and gosec v2.29.0, because the earlier pins fail on Go 1.27 modules. Output is unchanged.
+- **Build:** Go 1.27.5, the minimum Go version for callers that import the library. golangci-lint v2.16.0 and gosec v2.30.0, because the earlier pins fail on Go 1.27 modules. Output is unchanged.
 
 ### Added
 
