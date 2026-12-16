@@ -7,7 +7,7 @@ endif
 export PATH := $(GOBIN):$(PATH)
 
 GOLANGCI_LINT_VERSION ?= v2.16.0
-GOVULNCHECK_VERSION   ?= v1.1.4
+GOVULNCHECK_VERSION   ?= v1.11.0
 GOSEC_VERSION         ?= v2.30.0
 
 .PHONY: help
