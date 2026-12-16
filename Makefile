@@ -6,9 +6,9 @@ GOBIN := $(shell go env GOPATH)/bin
 endif
 export PATH := $(GOBIN):$(PATH)
 
-GOLANGCI_LINT_VERSION ?= v2.12.2
+GOLANGCI_LINT_VERSION ?= v2.16.0
 GOVULNCHECK_VERSION   ?= v1.1.4
-GOSEC_VERSION         ?= v2.22.2
+GOSEC_VERSION         ?= v2.29.0
 
 .PHONY: help
 help: ## Show targets
