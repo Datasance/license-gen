@@ -273,7 +273,7 @@ func Packages(dir string, c Closure) (map[string]struct{}, error) {
 }
 
 func runGo(dir string, extra []string, args ...string) ([]byte, error) {
-	cmd := exec.Command("go", args...)
+	cmd := exec.Command("go", args...) // #nosec G204 -- runs the go tool; arguments are package patterns from the repository config
 	cmd.Dir = dir
 	cmd.Env = append(filteredEnv(), "GOFLAGS=-mod=readonly")
 	cmd.Env = append(cmd.Env, extra...)
