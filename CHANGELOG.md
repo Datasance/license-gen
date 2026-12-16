@@ -4,6 +4,12 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+
+- **License detection:** the Unlicense text is identified as `Unlicense` instead of a `LicenseRef-` hash. This changes the output for a tree that contains an Unlicense module or package, so its next `-check` fails until the files are regenerated.
+
+## [1.0.0]
+
 ### Changed
 
 - **Build:** Go 1.27.5, the minimum Go version for callers that import the library. golangci-lint v2.16.0, gosec v2.30.0 and govulncheck v1.11.0, because the earlier pins fail on Go 1.27 modules. Output is unchanged.

@@ -57,6 +57,7 @@ func TestDetectLicense(t *testing.T) {
 		{"Apache License\nVersion 2.0\n\nPermission is hereby granted, free of charge\n", "Apache-2.0 OR MIT"},
 		{"Redistribution and use in source and binary forms\nNeither the name of the authors\n", "BSD-3-Clause"},
 		{"SQLite Is Public Domain\n", "LicenseRef-SQLite-PublicDomain"},
+		{"This is free and unencumbered software released into the public domain.\n\nAnyone is free to copy, modify, publish, use, compile, sell, or\ndistribute this software\n", "Unlicense"},
 		{"GNU GENERAL PUBLIC LICENSE\nVersion 2, June 1991\n", "GPL-2.0-only"},
 		{"GNU GENERAL PUBLIC LICENSE\nVersion 2\nany later version\n", "GPL-2.0-or-later"},
 		{"Mozilla Public License Version 2.0\nmeans either the GNU General Public License, Version 2.0, or any later versions of those licenses.\n", "MPL-2.0"},
