@@ -104,7 +104,7 @@ func TestCDXAndSPDXShape(t *testing.T) {
 		DocumentNamespace string `json:"documentNamespace"`
 		Extracted         []struct {
 			LicenseID string `json:"licenseId"`
-		} `json:"extractedLicensingInfos"`
+		} `json:"hasExtractedLicensingInfos"`
 	}
 	if err := json.Unmarshal(spdx, &s); err != nil {
 		t.Fatal(err)
@@ -114,6 +114,55 @@ func TestCDXAndSPDXShape(t *testing.T) {
 	}
 	if len(s.Extracted) != 1 || s.Extracted[0].LicenseID != "LicenseRef-Inner" {
 		t.Fatalf("extracted licenses: %+v", s.Extracted)
+	}
+}
+
+func TestHashAlgorithmNames(t *testing.T) {
+	cases := []struct{ alg, spdx string }{
+		{"SHA-1", "SHA1"},
+		{"SHA-256", "SHA256"},
+		{"SHA-384", "SHA384"},
+		{"SHA-512", "SHA512"},
+		{"SHA3-256", "SHA3-256"},
+	}
+	for _, tc := range cases {
+		d := Doc{
+			Subject:    Component{Ref: "pkg:generic/app", Name: "app"},
+			Components: []Component{{Ref: "pkg:generic/lib@1", Name: "lib", Version: "1", Scope: ScopeRequired, Hashes: []Hash{{Alg: tc.alg, Content: "00"}}}},
+		}
+		cdx, err := RenderCDX(d)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if want := `"alg": "` + tc.alg + `"`; !strings.Contains(string(cdx), want) {
+			t.Errorf("CycloneDX has no %s", want)
+		}
+		spdx, err := RenderSPDX(d)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if want := `"algorithm": "` + tc.spdx + `"`; !strings.Contains(string(spdx), want) {
+			t.Errorf("SPDX has no %s", want)
+		}
+	}
+}
+
+func TestSPDXLicenseTexts(t *testing.T) {
+	spdx, err := RenderSPDX(Doc{
+		Subject:    Component{Ref: "pkg:generic/app", Name: "app"},
+		Components: []Component{{Ref: "pkg:generic/lib@1", Name: "lib", Version: "1", Scope: ScopeRequired, License: "LicenseRef-Lib", LicenseText: "Use it."}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var s struct {
+		Infos []struct{ LicenseID, ExtractedText string } `json:"hasExtractedLicensingInfos"`
+	}
+	if err := json.Unmarshal(spdx, &s); err != nil {
+		t.Fatal(err)
+	}
+	if len(s.Infos) != 1 || s.Infos[0].LicenseID != "LicenseRef-Lib" || s.Infos[0].ExtractedText != "Use it." {
+		t.Fatalf("license texts: %+v", s.Infos)
 	}
 }
 
