@@ -7,6 +7,9 @@ All notable changes to this project are documented in this file. The format foll
 ### Fixed
 
 - **License detection:** the Unlicense text is identified as `Unlicense` instead of a `LicenseRef-` hash. This changes the output for a tree that contains an Unlicense module or package, so its next `-check` fails until the files are regenerated.
+- **SPDX checksums:** `sbom.spdx.json` names the algorithms as SPDX 2.3 requires, for example `SHA256` or `SHA512`. Before, it used the CycloneDX names, such as `SHA-256`, and strict SPDX tools rejected the file.
+- **SPDX license texts:** the texts of licenses outside the SPDX list are under `hasExtractedLicensingInfos`, the name that SPDX 2.3 defines. Before, the name was `extractedLicensingInfos`, so SPDX tools did not find the texts and reported unknown license references.
+- Both SPDX fixes change `sbom.spdx.json` for every tree, so the next `-check` fails until the files are regenerated.
 
 ## [1.0.0]
 

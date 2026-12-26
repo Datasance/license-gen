@@ -73,9 +73,9 @@ func RenderSPDX(d Doc) ([]byte, error) {
 			"created":  epoch,
 			"creators": []string{"Tool: " + d.Tool.Name + "-" + d.Tool.Version},
 		},
-		"packages":                pkgs,
-		"relationships":           d.spdxRelationships(subject, comps),
-		"extractedLicensingInfos": spdxExtracted(subject, comps),
+		"packages":                   pkgs,
+		"relationships":              d.spdxRelationships(subject, comps),
+		"hasExtractedLicensingInfos": spdxExtracted(subject, comps),
 	}
 	raw, err := marshal(doc)
 	if err != nil {
@@ -203,11 +203,22 @@ func spdxPackage(c Component) map[string]any {
 	if len(c.Hashes) > 0 {
 		checksums := make([]any, 0, len(c.Hashes))
 		for _, h := range c.Hashes {
-			checksums = append(checksums, map[string]any{"algorithm": h.Alg, "checksumValue": h.Content})
+			checksums = append(checksums, map[string]any{"algorithm": spdxAlgorithm(h.Alg), "checksumValue": h.Content})
 		}
 		m["checksums"] = checksums
 	}
 	return m
+}
+
+// spdxAlgorithm returns the SPDX 2.3 name of a CycloneDX hash algorithm. SPDX
+// writes SHA-1 and SHA-2 without the hyphen: SHA256 for SHA-256. The other
+// names, such as SHA3-256, are the same in both.
+func spdxAlgorithm(alg string) string {
+	switch alg {
+	case "SHA-1", "SHA-224", "SHA-256", "SHA-384", "SHA-512":
+		return strings.Replace(alg, "-", "", 1)
+	}
+	return alg
 }
 
 func (d Doc) spdxRelationships(subject Component, comps []Component) []any {
